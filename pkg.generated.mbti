@@ -1,0 +1,65 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "yzh64242/moon-splitbill"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn compute_balances(Array[Expense]) -> Result[Array[Balance], String]
+
+pub fn equal_expense(String, Int32, Array[String], String) -> Expense
+
+pub fn format_money(Int32) -> String
+
+pub fn parse_bill(String) -> Result[Array[Expense], String]
+
+pub fn parse_expense_line(String, Int32) -> Result[Expense, String]
+
+pub fn parse_money(String) -> Result[Int32, String]
+
+pub fn render_report(Array[Expense]) -> Result[String, String]
+
+pub fn settle(Array[Balance]) -> Array[Transfer]
+
+pub fn settle_bill_text(String) -> Result[String, String]
+
+pub fn split_amount(Int32, Array[Share]) -> Result[Array[Balance], String]
+
+pub fn total_spent(Array[Expense]) -> Int32
+
+pub fn validate_expense(Expense) -> Result[Unit, String]
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct Balance {
+  name : String
+  cents : Int32
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Expense {
+  payer : String
+  amount_cents : Int32
+  shares : Array[Share]
+  note : String
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Share {
+  name : String
+  weight : Int32
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Transfer {
+  from : String
+  to : String
+  cents : Int32
+}
+
+// Type aliases
+
+// Traits
