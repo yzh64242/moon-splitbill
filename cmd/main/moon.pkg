@@ -1,0 +1,6 @@
+import {
+  "yzh64242/moon-splitbill" @lib,
+  "moonbitlang/core/env",
+}
+
+pkgtype(kind: "executable")
